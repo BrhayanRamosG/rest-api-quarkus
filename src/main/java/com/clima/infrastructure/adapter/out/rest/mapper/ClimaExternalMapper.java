@@ -10,7 +10,6 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import java.time.Instant;
-import java.util.List;
 
 @Mapper(componentModel = "jakarta-cdi")
 public interface ClimaExternalMapper {
@@ -19,9 +18,9 @@ public interface ClimaExternalMapper {
     @Mapping(target = "nombreCiudad", source = "name")
     @Mapping(target = "pais", source = "sys.country")
     @Mapping(target = "zonaHoraria", source = "timezone")
-    @Mapping(target = "fechaHora", expression = "java(toInstant(dto.getDt()))")
-    @Mapping(target = "amanecer", expression = "java(toInstant(dto.getSys().getSunrise()))")
-    @Mapping(target = "atardecer", expression = "java(toInstant(dto.getSys().getSunset()))")
+    @Mapping(target = "fechaHora", expression = "java(toInstant(dto.dt()))")
+    @Mapping(target = "amanecer", expression = "java(toInstant(dto.sys().sunrise()))")
+    @Mapping(target = "atardecer", expression = "java(toInstant(dto.sys().sunset()))")
     @Mapping(target = "temperatura", source = "main.temp")
     @Mapping(target = "sensacionTermica", source = "main.feelsLike")
     @Mapping(target = "temperaturaMinima", source = "main.tempMin")
@@ -44,14 +43,14 @@ public interface ClimaExternalMapper {
     }
 
     default Coordenadas toCoordenadas(WeatherResponseDto dto) {
-        return new Coordenadas(dto.getCoord().getLat(), dto.getCoord().getLon());
+        return new Coordenadas(dto.coord().lat(), dto.coord().lon());
     }
 
     default Viento toViento(WeatherResponseDto dto) {
         return new Viento(
-                dto.getWind().getSpeed(),
-                dto.getWind().getDeg(),
-                dto.getWind().getGust()
+                dto.wind().speed(),
+                dto.wind().deg(),
+                dto.wind().gust()
         );
     }
 }
