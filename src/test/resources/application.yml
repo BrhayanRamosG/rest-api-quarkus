@@ -1,0 +1,12 @@
+quarkus:
+  rest-client:
+    "com.api.infrastructure.adapter.out.rest.ClimaExternalClient":
+      url: http://localhost:${quarkus.wiremock.devservices.port}
+    gorest-api:
+      url: http://localhost:${quarkus.wiremock.devservices.port}
+
+openweathermap:
+  api-key: test-api-key
+
+gorest:
+  token: test-token
