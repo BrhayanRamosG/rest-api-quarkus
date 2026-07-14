@@ -14,7 +14,7 @@ public class GoRestAuthHeaderFactory implements ClientHeadersFactory {
 
     @Override
     public MultivaluedMap<String, String> update(MultivaluedMap<String, String> incomingHeaders,
-                                                 MultivaluedMap<String, String> clientOutgoingHeaders) {
+                                                  MultivaluedMap<String, String> clientOutgoingHeaders) {
         MultivaluedMap<String, String> headers = new MultivaluedHashMap<>(clientOutgoingHeaders);
         headers.putSingle("Authorization", "Bearer " + token);
         return headers;
