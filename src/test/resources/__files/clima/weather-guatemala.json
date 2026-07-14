@@ -1,0 +1,12 @@
+{
+  "coord": {"lon": -90.51, "lat": 14.64},
+  "weather": [{"id": 803, "main": "Clouds", "description": "nubes", "icon": "04d"}],
+  "main": {"temp": 22.5, "feels_like": 23.0, "temp_min": 20.0, "temp_max": 25.0, "pressure": 1014, "humidity": 89},
+  "visibility": 10000,
+  "wind": {"speed": 3.13, "deg": 93, "gust": 6.71},
+  "clouds": {"all": 53},
+  "dt": 1684929490,
+  "sys": {"country": "GT", "sunrise": 1684926645, "sunset": 1684977332},
+  "timezone": -21600,
+  "name": "Guatemala City"
+}

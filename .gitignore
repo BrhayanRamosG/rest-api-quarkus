@@ -16,7 +16,7 @@ buildNumber.properties
 *.iml
 *.iws
 *.ipr
-out/
+/out/
 
 # Eclipse
 .project
