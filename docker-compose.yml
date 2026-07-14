@@ -1,0 +1,11 @@
+services:
+  rest-api:
+    build:
+      context: .
+      dockerfile: src/main/docker/Dockerfile
+    container_name: rest-api-native
+    ports:
+      - "8080:8080"
+    environment:
+      - OPENWEATHERMAP_API_KEY=${OPENWEATHERMAP_API_KEY}
+      - GOREST_TOKEN=${GOREST_TOKEN}
