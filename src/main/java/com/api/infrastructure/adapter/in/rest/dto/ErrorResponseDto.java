@@ -1,15 +1,8 @@
 package com.api.infrastructure.adapter.in.rest.dto;
 
-import lombok.Builder;
-import lombok.Value;
+import io.quarkus.runtime.annotations.RegisterForReflection;
 
 import java.time.Instant;
 
-@Value
-@Builder
-public class ErrorResponseDto {
-
-    Integer codigo;
-    String mensaje;
-    Instant timestamp;
-}
+@RegisterForReflection
+public record ErrorResponseDto(Integer code, String message, Instant timestamp) {}
